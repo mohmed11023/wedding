@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mohamed & Fatma | Nikaah</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #e8f0ff, #cfdcf5);
+  font-family: 'Cormorant Garamond', serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+.invite {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(10px);
+  border-radius: 22px;
+  padding: 50px 30px;
+  max-width: 650px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0,0,0,.15);
+  animation: fadeUp 1.5s ease;
+}
+
+@keyframes fadeUp {
+  from {opacity:0; transform:translateY(40px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+.bismillah {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.sub {
+  letter-spacing: 2px;
+  font-size: 13px;
+  opacity: .7;
+  margin-bottom: 35px;
+}
+
+.names {
+  font-family: 'Great Vibes', cursive;
+  font-size: 52px;
+  margin: 10px 0;
+  color: #2f4f8f;
+}
+
+.and {
+  font-size: 28px;
+  margin: 5px 0;
+}
+
+.date {
+  margin-top: 30px;
+  font-size: 18px;
+}
+
+.date strong {
+  display: block;
+  font-size: 34px;
+  margin: 6px 0;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 35px 0;
+}
+
+.box {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 14px 10px;
+  min-width: 75px;
+  box-shadow: inset 0 0 10px rgba(0,0,0,.05);
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from {box-shadow: 0 0 10px rgba(47,79,143,.2);}
+  to {box-shadow: 0 0 18px rgba(47,79,143,.5);}
+}
+
+.box span {
+  font-size: 26px;
+  font-weight: bold;
+  display: block;
+}
+
+.location a {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 14px 32px;
+  border-radius: 40px;
+  background: linear-gradient(135deg,#3b6cb7,#274b8a);
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  transition: .3s;
+}
+
+.location a:hover {
+  transform: scale(1.05);
+}
+
+footer {
+  margin-top: 35px;
+  font-size: 15px;
+  opacity: .75;
+}
+</style>
+</head>
+
+<body>
+
+<div class="invite">
+  <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+  <div class="sub">WITH ALLAH’S BLESSINGS</div>
+
+  <div>We invite you to celebrate the Nikaah of</div>
+
+  <div class="names">Mohamed Shaaban</div>
+  <div class="and">&</div>
+  <div class="names">Fatma Mohamed</div>
+
+  <div class="date">
+    Tuesday
+    <strong>6 January 2026</strong>
+    6:00 PM
+  </div>
+
+  <div class="countdown">
+    <div class="box"><span id="d">0</span>Days</div>
+    <div class="box"><span id="h">0</span>Hours</div>
+    <div class="box"><span id="m">0</span>Min</div>
+    <div class="box"><span id="s">0</span>Sec</div>
+  </div>
+
+  <div class="location">
+    <a href="https://goo.gl/maps/tYj7ectEqtWmXo4cA" target="_blank">
+      📍 ElMaamora Hall – Helwan
+    </a>
+  </div>
+
+  <footer>
+    Your presence will complete our joy 🤍
+  </footer>
+</div>
+
+<script>
+const target = new Date("Jan 6, 2026 18:00:00").getTime();
+
+setInterval(() => {
+  const now = new Date().getTime();
+  const diff = target - now;
+
+  if (diff <= 0) return;
+
+  d.innerText = Math.floor(diff / (1000*60*60*24));
+  h.innerText = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  m.innerText = Math.floor((diff%(1000*60*60))/(1000*60));
+  s.innerText = Math.floor((diff%(1000*60))/1000);
+},1000);
+</script>
+
+</body>
+</html>
